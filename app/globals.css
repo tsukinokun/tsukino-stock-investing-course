@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
+/*
+ * テーマ切り替え：<html data-theme="light|dark"> があればそれに従い、なければ OS の設定に従う。
+ * `dark:` をつけたクラスはダークモードのときだけ効く。
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* ライトモード：明るい紙のような背景に濃い文字 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --board: #eef2f8;
+  --panel: #ffffff;
+  --panel-2: #e7edf7;
+  --inset: #dfe6f2;
+  --line: #c3cee1;
+  --ink: #18223a;
+  --muted: #56658a;
+  --up: #0e8a57;
+  --down: #c92d43;
+  --amber: #a35a00;
+  --on-accent: #ffffff;
+  --suit: #d3def2;
+  --dots: rgb(24 34 58 / 0.05);
+}
+
+/* ダークモード：証券取引所の電光掲示板。つきの。のスーツの紺が基調 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --board: #0a1224;
+  --panel: #111d36;
+  --panel-2: #182848;
+  --inset: #070d1b;
+  --line: #2a3d66;
+  --ink: #e8eef8;
+  --muted: #93a6c8;
+  --up: #35e59c;
+  --down: #ff5c70;
+  --amber: #ffc23d;
+  --on-accent: #0a1224;
+  --suit: #2c3c6c;
+  --dots: rgb(255 255 255 / 0.035);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --board: #0a1224;
+    --panel: #111d36;
+    --panel-2: #182848;
+    --inset: #070d1b;
+    --line: #2a3d66;
+    --ink: #e8eef8;
+    --muted: #93a6c8;
+    --up: #35e59c;
+    --down: #ff5c70;
+    --amber: #ffc23d;
+    --on-accent: #0a1224;
+    --suit: #2c3c6c;
+    --dots: rgb(255 255 255 / 0.035);
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-board: var(--board);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-inset: var(--inset);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-amber: var(--amber);
+  --color-on-accent: var(--on-accent);
+  --color-suit: var(--suit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-paper: #f7f0dc;
+  --color-paper-ink: #3b2f1e;
+
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-dot: var(--font-dotgothic), var(--font-noto-sans-jp), monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-ticker: ticker 60s linear infinite;
+  --animate-pop: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.6) rotate(-6deg);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--board);
+  /* 掲示板っぽい細かいドットの背景 */
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: var(--ink);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* 電光掲示板の文字の光（ライトモードでは光らせない） */
+.led {
+  @variant dark {
+    text-shadow: 0 0 6px currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
 }
