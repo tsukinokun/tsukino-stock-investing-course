@@ -3,6 +3,7 @@ import { DotGothic16, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import Link from "next/link";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import { TickerTape } from "@/components/TickerTape";
 import "./globals.css";
@@ -26,12 +27,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "つきの。株式講座",
-    template: "%s | つきの。株式講座",
+    default: `${SITE_NAME}｜つきの。先生と学ぶ初めての株式投資`,
+    template: `%s｜${SITE_NAME}`,
   },
-  description:
-    "つきの。先生と一緒に、株式の基本を一歩ずつ学ぶ講座サイト。読んで、クイズに合格して、株券カードを集めよう。",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "つきの。" }],
+  creator: "つきの。",
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...baseOpenGraph,
+    type: "website",
+    url: "/",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

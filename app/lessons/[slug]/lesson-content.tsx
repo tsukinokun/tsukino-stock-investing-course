@@ -4,6 +4,7 @@ import { LessonBody } from "@/components/LessonBody";
 import { Quiz } from "@/components/Quiz";
 import { chapters } from "@/content/chapters";
 import { getLesson, neighbors } from "@/content/lessons";
+import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 
 /** URL の slug に対応する記事本体。page.tsx の Suspense の中で描画される。 */
 export async function LessonContent({ params }: Pick<PageProps<"/lessons/[slug]">, "params">) {
@@ -13,10 +14,39 @@ export async function LessonContent({ params }: Pick<PageProps<"/lessons/[slug]"
 
   const chapter = chapters.find((c) => c.number === lesson.chapter);
   const { prev, next } = neighbors(slug);
+  const url = `${SITE_URL}/lessons/${lesson.slug}`;
+
+  // 検索エンジン向けの構造化データ（記事とパンくずリスト）
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: lesson.title,
+      description: lesson.summary,
+      url,
+      image: `${url}/opengraph-image`,
+      inLanguage: "ja",
+      author: { "@type": "Person", name: "つきの。" },
+      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      isPartOf: { "@type": "Course", name: SITE_NAME, url: SITE_URL },
+      educationalLevel: "初心者",
+      keywords: [chapter?.title, lesson.title, "株式投資", "初心者"].filter(Boolean).join(","),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "講座一覧", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: `第${lesson.chapter}章 ${chapter?.title ?? ""}` },
+        { "@type": "ListItem", position: 3, name: lesson.title, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
-      <nav className="mb-6 text-sm text-muted">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <nav aria-label="パンくずリスト" className="mb-6 text-sm text-muted">
         <Link href="/" className="hover:text-ink">
           講座一覧
         </Link>

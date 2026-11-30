@@ -5,12 +5,43 @@ import { RichText } from "@/components/RichText";
 import { TsukinoAvatar } from "@/components/TsukinoAvatar";
 import { chapters } from "@/content/chapters";
 import { lessons, lessonsInChapter } from "@/content/lessons";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
+
+// 検索エンジン向けの構造化データ（サイトと講座の全体像）
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+    inLanguage: "ja",
+    description: SITE_DESCRIPTION,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    inLanguage: "ja",
+    educationalLevel: "初心者",
+    isAccessibleForFree: true,
+    provider: { "@type": "Person", name: "つきの。" },
+    hasPart: lessons.map((lesson) => ({
+      "@type": "Article",
+      name: lesson.title,
+      description: lesson.summary,
+      url: `${SITE_URL}/lessons/${lesson.slug}`,
+    })),
+  },
+];
 
 export default function Home() {
   const first = lessons[0];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       {/* つきの。のあいさつ */}
       <section className="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
         <div className="space-y-5">

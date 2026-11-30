@@ -61,10 +61,12 @@ npm run dev
 ```
 app/
   page.tsx                  トップページ（あいさつ・進捗・講座一覧）
-  lessons/[slug]/           記事ページ（全記事をビルド時に生成）
+  lessons/[slug]/           記事ページと記事ごとのSNS共有画像（全記事をビルド時に生成）
   collection/page.tsx       株券コレクション
   layout.tsx                ヘッダー・ティッカー・フッター・テーマ切り替え
   globals.css               ライト／ダークの色の定義
+  opengraph-image.tsx       サイト全体のSNS共有画像
+  sitemap.ts, robots.ts     サイトマップと robots.txt
   favicon.ico, icon.png, apple-icon.png   ファビコン
 components/
   LessonBody.tsx            記事本文（吹き出し・用語・表・まとめ・図）
@@ -82,7 +84,10 @@ content/
 lib/
   progress/                 進み具合の保存（今はブラウザの localStorage）
   theme.ts                  テーマの保存と読み込み
+  site.ts                   サイト名・説明文・公開URL
+  og.tsx                    SNS共有画像の共通部品
 public/images/tsukino.webp  つきの。のイラスト
+assets/og/                  SNS共有画像用のイラスト（ビルド時にだけ使う）
 ```
 
 ## 記事を追加する
@@ -121,6 +126,17 @@ public/images/tsukino.webp  つきの。のイラスト
 ## デプロイ
 
 [Vercel](https://vercel.com) で公開します。このリポジトリをインポートするだけで、追加の設定や環境変数は不要です。`main` ブランチに push すると自動で再デプロイされます。
+
+| 環境変数（任意） | 内容 |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | サイトの公開URL（例：`https://example.com`）。未設定なら Vercel の本番ドメインを自動で使います。独自ドメインを使うときなどに設定します |
+
+## SEO・SNS共有
+
+- **SNS共有画像**：`app/opengraph-image.tsx`（サイト全体）と `app/lessons/[slug]/opengraph-image.tsx`（記事ごと）でビルド時に生成します。X などでは大きな画像つきのカードで表示されます。文字は DotGothic16 を Google Fonts から使う文字だけ取得して描きます
+- **メタデータ**：ページごとのタイトル・説明文・正規URL（canonical）を `metadata` / `generateMetadata` で設定しています。サイト名や説明文は `lib/site.ts` にまとめています
+- **構造化データ（JSON-LD）**：トップは WebSite と Course、記事は Article とパンくずリスト
+- **`/sitemap.xml`・`/robots.txt`**：`app/sitemap.ts`・`app/robots.ts` で全ページ分を自動生成します
 
 ## 注意事項
 

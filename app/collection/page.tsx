@@ -1,9 +1,23 @@
 import type { Metadata } from "next";
 import { CollectionGrid } from "@/components/CollectionGrid";
+import { SITE_NAME, baseOpenGraph } from "@/lib/site";
+
+const description = "つきの。株式講座の確認テストに合格して集めた、架空の会社の株券カードの一覧です。全24枚を集めましょう。";
 
 export const metadata: Metadata = {
-  title: "コレクション",
-  description: "確認テストに合格して集めた株券カード。",
+  title: "株券コレクション",
+  description,
+  alternates: { canonical: "/collection" },
+  // このページ専用の画像はないので、サイト共通の共有画像を使う
+  openGraph: {
+    ...baseOpenGraph,
+    type: "website",
+    url: "/collection",
+    title: "株券コレクション",
+    description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: { card: "summary_large_image", title: "株券コレクション", description, images: ["/opengraph-image"] },
 };
 
 export default function CollectionPage() {
