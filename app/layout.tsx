@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | つきの。株式講座",
   },
   description:
-    "つきの。先生といっしょに、株式のきほんを一歩ずつ学ぶ講座サイト。読んで、クイズに合格して、株券カードを集めよう。",
+    "つきの。先生と一緒に、株式の基本を一歩ずつ学ぶ講座サイト。読んで、クイズに合格して、株券カードを集めよう。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -81,11 +81,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <footer className="border-t border-line bg-panel/60">
             <div className="mx-auto max-w-5xl space-y-2 px-4 py-6 text-xs leading-relaxed text-muted">
               <p>
-                このサイトは株式のしくみを学ぶための教育コンテンツです。特定の銘柄の売買をすすめるものではなく、投資助言ではありません。
+                このサイトは株式の仕組みを学ぶための教育コンテンツです。特定の銘柄の売買を勧めるものではなく、投資助言ではありません。
                 実際の投資は、ご自身の判断と責任で行ってください。
               </p>
               <p>
-                登場する会社名・銘柄・株券はすべて架空のものです。
+                登場する会社名・銘柄・株券は全て架空のものです。
               </p>
               <p className="font-mono">© つきの。</p>
             </div>

@@ -18,7 +18,7 @@ export default function Home() {
           <h1 className="font-dot text-3xl leading-snug sm:text-4xl">
             つきの。先生と学ぶ
             <br />
-            <span className="text-amber led">はじめての株式講座</span>
+            <span className="text-amber led">初めての株式講座</span>
           </h1>
           <div className="flex items-start gap-3">
             {/* スマホでは全身イラストのかわりに顔アイコンを出す */}
@@ -30,7 +30,7 @@ export default function Home() {
               <p>
                 <RichText
                   lines
-                  text="ようこそ！ここは、株のことをゼロから学べる取引所です。記事を読んで、最後の確認テストに合格すると、その会社の**株券カード**がもらえます。ぜんぶ集めてみてくださいね！"
+                  text="ようこそ！ここは、株のことをゼロから学べる取引所です。記事を読んで、最後の確認テストに合格すると、その会社の**株券カード**がもらえます。全部集めてみてくださいね！"
                 />
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function Home() {
             href={`/lessons/${first.slug}`}
             className="inline-flex items-center gap-2 rounded-lg bg-amber px-6 py-3 font-dot text-lg text-on-accent transition hover:brightness-110"
           >
-            第1回からはじめる ▶
+            第1回から始める ▶
           </Link>
         </div>
         <Image

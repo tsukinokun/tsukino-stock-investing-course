@@ -19,7 +19,40 @@ export type Block =
   /** 箇条書き（注意点など） */
   | { type: "list"; items: string[] }
   /** 記事の最後のまとめ */
-  | { type: "summary"; items: string[] };
+  | { type: "summary"; items: string[] }
+  /** 陽線・陰線の各部の名前を説明する図 */
+  | { type: "candle-anatomy" }
+  /** 架空データのローソク足チャート */
+  | ChartBlock;
+
+export type Candle = {
+  /** 始値 */
+  o: number;
+  /** 高値 */
+  h: number;
+  /** 安値 */
+  l: number;
+  /** 終値 */
+  c: number;
+  /** 出来高 */
+  v: number;
+};
+
+export type ChartBlock = {
+  type: "chart";
+  caption: string;
+  candles: Candle[];
+  /** 重ねて描く移動平均線の日数（例：[5, 25]） */
+  movingAverages?: number[];
+  /** 移動平均線が2本のとき、交差した場所に GC / DC の印をつける */
+  markCrosses?: boolean;
+  /** 下に出来高の棒グラフを出す */
+  showVolume?: boolean;
+  /** 指定した日（0始まり）のローソク足の上に印をつける */
+  markers?: { index: number; label: string }[];
+  /** 図の下に出す補足 */
+  note?: string;
+};
 
 export type Question = {
   question: string;

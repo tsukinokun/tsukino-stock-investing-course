@@ -12,7 +12,7 @@ export default function CollectionPage() {
       <p className="font-mono text-xs tracking-[0.3em] text-amber">CERTIFICATE COLLECTION</p>
       <h1 className="mt-2 font-dot text-3xl">株券コレクション</h1>
       <p className="mt-2 text-muted">
-        記事の確認テストに合格すると、その記事の会社の株券カードが発行されます。会社はすべて架空です。
+        記事の確認テストに合格すると、その記事の会社の株券カードが発行されます。会社は全て架空です。
       </p>
       <div className="mt-8">
         <CollectionGrid />

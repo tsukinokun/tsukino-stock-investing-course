@@ -92,7 +92,7 @@ export function Quiz({
               onClick={start}
               className="w-full rounded-lg bg-amber px-4 py-3 font-dot text-lg text-on-accent transition hover:brightness-110"
             >
-              テストをはじめる
+              テストを始める
             </button>
           </div>
         )}
@@ -142,7 +142,7 @@ export function Quiz({
                   <p
                     className={`font-dot text-lg ${selected === question.answer ? "text-up" : "text-down"}`}
                   >
-                    {selected === question.answer ? "正解！ ▲" : "ざんねん… ▼"}
+                    {selected === question.answer ? "正解！ ▲" : "残念… ▼"}
                   </p>
                   <p className="mt-1">
                     <RichText text={question.explanation} lines />

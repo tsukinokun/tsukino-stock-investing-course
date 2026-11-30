@@ -76,7 +76,7 @@ export async function LessonContent({ params }: Pick<PageProps<"/lessons/[slug]"
       </nav>
 
       <p className="mt-8 text-xs leading-relaxed text-muted">
-        ※ この記事は株式のしくみを学ぶための教育コンテンツで、投資助言ではありません。
+        ※ この記事は株式の仕組みを学ぶための教育コンテンツで、投資助言ではありません。
       </p>
     </>
   );
