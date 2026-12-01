@@ -21,6 +21,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "BPS",
       reading: "ビーピーエス",
+      fullName: "Book-value Per Share",
       description: "1株あたり純資産。純資産を、発行済株式数で割った数字です。",
     },
 
@@ -29,6 +30,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "PBR",
       reading: "ピービーアール",
+      fullName: "Price Book-value Ratio",
       description:
         "株価純資産倍率。**株価 ÷ BPS**で計算します。「株価が、1株あたりの純資産の何倍か」を表します。",
     },

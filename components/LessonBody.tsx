@@ -2,6 +2,7 @@ import type { Block } from "@/content/types";
 import { CandleAnatomy } from "./charts/CandleAnatomy";
 import { CandleChart } from "./charts/CandleChart";
 import { FigureBlock } from "./figures/FigureBlock";
+import { Statement } from "./figures/Statement";
 import { RichText } from "./RichText";
 import { TsukinoAvatar } from "./TsukinoAvatar";
 
@@ -67,6 +68,11 @@ function BlockView({ block }: { block: Block }) {
               <span className="ml-2 text-sm font-normal text-muted">（{block.reading}）</span>
             )}
           </p>
+          {block.fullName && (
+            <p className="mt-0.5 font-mono text-xs text-muted">
+              <span className="text-amber">{block.fullName}</span> の略
+            </p>
+          )}
           <p className="mt-1 leading-relaxed text-ink/90">
             <RichText text={block.description} lines />
           </p>
@@ -145,5 +151,8 @@ function BlockView({ block }: { block: Block }) {
 
     case "figure":
       return <FigureBlock block={block} />;
+
+    case "statement":
+      return <Statement block={block} />;
   }
 }

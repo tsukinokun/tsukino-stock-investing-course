@@ -18,6 +18,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "EPS",
       reading: "イーピーエス",
+      fullName: "Earnings Per Share",
       description:
         "1株あたり利益。会社の当期純利益を、発行済株式数で割った数字です。「1株が1年でどれだけ稼いだか」を表します。",
     },
@@ -33,6 +34,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "PER",
       reading: "ピーイーアール",
+      fullName: "Price Earnings Ratio",
       description:
         "株価収益率。**株価 ÷ EPS**で計算します。「株価が、1株あたり利益の何年分か」を表し、利益に比べて株価が高いか安いかの目安になります。",
     },
@@ -81,7 +83,7 @@ export const lesson: Lesson = {
     {
       type: "list",
       items: [
-        "**業種によって目安が違います**。成長が期待されるIT企業はPERが高くなりやすい、など。同じ業種の会社どうしで比べましょう",
+        "**業種によって目安が違います**。成長が期待されるIT（情報技術）企業はPERが高くなりやすい、など。同じ業種の会社どうしで比べましょう",
         "一時的に利益が大きく増えたり減ったりすると、PERが歪みます",
         "赤字（利益がマイナス）の会社は、PERを計算できません",
         "今年の予想利益で計算した**予想PER**と、去年の実績で計算した**実績PER**があります",

@@ -17,6 +17,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "ROE",
       reading: "アールオーイー",
+      fullName: "Return On Equity",
       description:
         "自己資本利益率。**当期純利益 ÷ 自己資本（純資産） × 100**（%）で計算します。株主が出したお金などをもとに、会社が1年でどれだけ効率よく利益を出したかを表します。",
     },

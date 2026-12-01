@@ -77,7 +77,7 @@ export const lesson: Lesson = {
       candles: turnaround,
       movingAverages: [5, 25],
       markCrosses: true,
-      note: "前半は2本の線が下向きの下降トレンド、後半は上向きの上昇トレンドです。GC の印のところで、5日線が25日線を下から上に抜けています。",
+      note: "前半は2本の線が下向きの下降トレンド、後半は上向きの上昇トレンドです。GC（ゴールデンクロス）の印のところで、5日線が25日線を下から上に抜けています。",
     },
 
     { type: "heading", text: "ゴールデンクロスとデッドクロス" },

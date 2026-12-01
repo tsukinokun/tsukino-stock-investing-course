@@ -49,8 +49,9 @@ export const lesson: Lesson = {
       type: "term",
       term: "NISA",
       reading: "ニーサ",
+      fullName: "Nippon Individual Savings Account",
       description:
-        "少額投資非課税制度。NISA口座で買った株や投資信託の利益・配当には、**税金がかかりません**。国が、個人の資産づくりを応援するために作った制度です。",
+        "少額投資非課税制度。NISA口座で買った株や投資信託（第5章「投資信託とETF」で学びます）の利益・配当には、**税金がかかりません**。国が、個人の資産づくりを応援するために作った制度です。",
     },
     {
       type: "text",

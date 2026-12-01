@@ -56,7 +56,7 @@ export const lesson: Lesson = {
       term: "指数（インデックス）",
       reading: "しすう",
       description:
-        "市場全体の動きを表す数字。日本の代表的な株の指数には、225社の株価をもとにした**日経平均株価**や、東証に上場する多くの会社の値動きをまとめた**TOPIX**（東証株価指数）があります。",
+        "市場全体の動きを表す数字。日本の代表的な株の指数には、225社の株価をもとにした**日経平均株価**や、東証に上場する多くの会社の値動きをまとめた**TOPIX**（東証株価指数。英語の Tokyo Stock Price Index の略）があります。",
     },
     {
       type: "table",
@@ -79,6 +79,7 @@ export const lesson: Lesson = {
       type: "term",
       term: "ETF",
       reading: "イーティーエフ",
+      fullName: "Exchange Traded Fund",
       description:
         "上場投資信託。証券取引所に上場している投資信託で、株と同じように取引時間中にリアルタイムで売り買いできます。",
     },
