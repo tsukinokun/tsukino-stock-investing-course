@@ -56,6 +56,21 @@ export const lesson: Lesson = {
       ],
     },
     {
+      type: "figure",
+      caption: "1,000万円の売上から、最後に残るのは？",
+      figure: {
+        kind: "waterfall",
+        steps: [
+          { label: "売上高", from: 0, to: 1000, display: "1,000万円", tone: "accent" },
+          { label: "費用など", from: 1000, to: 100, display: "−900万円", tone: "down" },
+          { label: "営業利益", from: 0, to: 100, display: "100万円", tone: "up" },
+          { label: "経常利益", from: 0, to: 95, display: "95万円", tone: "up" },
+          { label: "当期純利益", from: 0, to: 60, display: "60万円", tone: "accent" },
+        ],
+      },
+      point: "売上がそのまま儲けになるわけではありません。本業の儲けが営業利益、最後に残るのが当期純利益です。",
+    },
+    {
       type: "tsukino",
       text: "まずは「**売上高**」「**営業利益**」「**当期純利益**」の3つを見ましょう。去年より増えているか、減っているかを比べるのがポイントです。",
     },
@@ -76,6 +91,12 @@ export const lesson: Lesson = {
         ["**資産**（現金、お店、オーブン、材料など）", "**負債**：返す必要があるお金（銀行からの借金など）"],
         ["", "**純資産**：返す必要がないお金（株主が出したお金、貯めてきた利益など）"],
       ],
+    },
+    {
+      type: "figure",
+      caption: "貸借対照表は左右が釣り合う",
+      figure: { kind: "balance-sheet" },
+      point: "右側には、資産を「借りたお金」と「自分のお金」のどちらで用意したかが書かれています。",
     },
     {
       type: "text",

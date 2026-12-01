@@ -43,6 +43,26 @@ export const lesson: Lesson = {
         ["30%下がった", "−30万円", "**−99万円**（保証金のほぼ全部）"],
       ],
     },
+    {
+      type: "figure",
+      caption: "100万円の保証金で取引した場合の損益",
+      figure: {
+        kind: "bars",
+        groups: [
+          {
+            items: [
+              { label: "10%上昇・現物", value: 10, display: "+10万円", tone: "up" },
+              { label: "10%上昇・信用", value: 33, display: "+33万円", tone: "up" },
+              { label: "10%下落・現物", value: -10, display: "−10万円", tone: "down" },
+              { label: "10%下落・信用", value: -33, display: "−33万円", tone: "down" },
+              { label: "30%下落・現物", value: -30, display: "−30万円", tone: "down" },
+              { label: "30%下落・信用", value: -99, display: "−99万円", tone: "down" },
+            ],
+          },
+        ],
+      },
+      point: "信用取引では、儲けも損も約3.3倍になります。30%の値下がりで、保証金のほぼ全部を失います。",
+    },
     { type: "student", text: "30%下がっただけで、100万円がほとんどなくなるんですか…！" },
     {
       type: "tsukino",

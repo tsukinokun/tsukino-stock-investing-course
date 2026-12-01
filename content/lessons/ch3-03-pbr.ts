@@ -45,6 +45,23 @@ export const lesson: Lesson = {
       ],
     },
 
+    {
+      type: "figure",
+      caption: "株価が1株あたり純資産より安い＝1倍割れ",
+      figure: {
+        kind: "bars",
+        groups: [
+          {
+            items: [
+              { label: "1株あたり純資産", value: 100, display: "100円" },
+              { label: "株価", value: 80, display: "80円", tone: "down" },
+            ],
+            refLine: { value: 100, label: "PBR 1倍のライン" },
+          },
+        ],
+      },
+      point: "株価が純資産のラインに届いていないので、PBRは0.8倍（1倍割れ）です。",
+    },
     { type: "heading", text: "「PBR1倍」が目安になる理由" },
     {
       type: "tsukino",

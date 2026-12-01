@@ -63,6 +63,30 @@ export const lesson: Lesson = {
       text: "そうなんです！株価だけ見ても、会社の大きさは分かりません。**会社の規模を比べるなら時価総額**、と覚えておきましょう。",
     },
 
+    {
+      type: "figure",
+      caption: "株価と時価総額は逆転することもある",
+      figure: {
+        kind: "bars",
+        groups: [
+          {
+            title: "株価（1株の値段）",
+            items: [
+              { label: "A社", value: 5000, display: "5,000円", tone: "accent" },
+              { label: "B社", value: 500, display: "500円" },
+            ],
+          },
+          {
+            title: "時価総額（会社まるごとの値段）",
+            items: [
+              { label: "A社", value: 500, display: "500億円" },
+              { label: "B社", value: 5000, display: "5,000億円", tone: "accent" },
+            ],
+          },
+        ],
+      },
+      point: "棒の長さが入れ替わるところに注目です。株価が高いA社より、B社のほうが会社としては10倍大きいんです。",
+    },
     { type: "heading", text: "時価総額が教えてくれること" },
     {
       type: "list",

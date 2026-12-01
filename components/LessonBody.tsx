@@ -1,6 +1,7 @@
 import type { Block } from "@/content/types";
 import { CandleAnatomy } from "./charts/CandleAnatomy";
 import { CandleChart } from "./charts/CandleChart";
+import { FigureBlock } from "./figures/FigureBlock";
 import { RichText } from "./RichText";
 import { TsukinoAvatar } from "./TsukinoAvatar";
 
@@ -141,5 +142,8 @@ function BlockView({ block }: { block: Block }) {
 
     case "chart":
       return <CandleChart block={block} />;
+
+    case "figure":
+      return <FigureBlock block={block} />;
   }
 }

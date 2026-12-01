@@ -74,6 +74,23 @@ export const lesson: Lesson = {
         ["", "998", "900"],
       ],
     },
+    {
+      type: "figure",
+      caption: "板を図にすると",
+      figure: {
+        kind: "order-book",
+        rows: [
+          { sell: 800, price: 1003 },
+          { sell: 1200, price: 1002 },
+          { sell: 500, price: 1001 },
+          { price: 1000, buy: 700 },
+          { price: 999, buy: 1500 },
+          { price: 998, buy: 900 },
+        ],
+        marketBuyAt: 1001,
+      },
+      point: "成行で買うと、一番安い売り注文の1,001円で約定します。",
+    },
     { type: "student", text: "上が売りたい人、下が買いたい人なんですね。" },
     {
       type: "tsukino",

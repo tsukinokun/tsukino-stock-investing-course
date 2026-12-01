@@ -65,6 +65,37 @@ export const lesson: Lesson = {
       text: "表の2行目を見てください。配当が同じでも、**株価が下がると利回りは上がります**。ここに落とし穴があるんです。",
     },
     {
+      type: "figure",
+      caption: "配当が同じでも、株価が下がると利回りは上がる",
+      figure: {
+        kind: "bars",
+        groups: [
+          {
+            title: "株価",
+            items: [
+              { label: "ケース1", value: 2000, display: "2,000円" },
+              { label: "ケース2", value: 1000, display: "1,000円", tone: "down" },
+            ],
+          },
+          {
+            title: "1株あたりの年間配当（同じ）",
+            items: [
+              { label: "ケース1", value: 50, display: "50円" },
+              { label: "ケース2", value: 50, display: "50円" },
+            ],
+          },
+          {
+            title: "配当利回り",
+            items: [
+              { label: "ケース1", value: 2.5, display: "2.5%" },
+              { label: "ケース2", value: 5, display: "5%", tone: "accent" },
+            ],
+          },
+        ],
+      },
+      point: "利回りが高く見えるのは、株価が下がったせいかもしれません。理由を確かめましょう。",
+    },
+    {
       type: "list",
       items: [
         "業績が悪くなって株価が下がった結果、利回りが高く見えているだけのことがあります",

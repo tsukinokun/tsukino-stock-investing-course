@@ -80,6 +80,12 @@ export const lesson: Lesson = {
       text: "「権利確定日に買えばいい」と思いがちですが、それだと間に合わないんです。権利付最終日までに買っておきましょうね。",
     },
 
+    {
+      type: "figure",
+      caption: "いつまでに買えば配当がもらえる？",
+      figure: { kind: "rights-timeline" },
+      point: "権利確定日の当日に買っても間に合いません。2営業日前の権利付最終日までに買いましょう。",
+    },
     { type: "heading", text: "株主優待：日本ならではのプレゼント" },
     {
       type: "term",

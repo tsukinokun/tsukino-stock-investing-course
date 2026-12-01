@@ -46,6 +46,18 @@ export const lesson: Lesson = {
         ["PER", "1,000 ÷ 50 ＝ **20倍**", "5,000 ÷ 500 ＝ **10倍**"],
       ],
     },
+    {
+      type: "figure",
+      caption: "PERは「株価が利益の何年分か」",
+      figure: {
+        kind: "per-stack",
+        companies: [
+          { name: "A社", price: 1000, eps: 50 },
+          { name: "B社", price: 5000, eps: 500 },
+        ],
+      },
+      point: "積み木の数が少ないB社のほうが、利益に比べて株価が割安かもしれない、と考えます。",
+    },
     { type: "student", text: "株価はB社のほうが高いのに、PERはB社のほうが低いんですね。" },
     {
       type: "tsukino",

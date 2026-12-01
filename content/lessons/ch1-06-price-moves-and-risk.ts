@@ -26,6 +26,12 @@ export const lesson: Lesson = {
         ["買いたい人 ＜ 売りたい人", "安くしないと売れないので**下がりやすい**"],
       ],
     },
+    {
+      type: "figure",
+      caption: "買いと売りのバランスで株価が決まる",
+      figure: { kind: "supply-demand" },
+      point: "買いたい人が多いと、高くても買う人が出てくるので株価が上がります。",
+    },
     { type: "student", text: "じゃあ、どんなときに「買いたい人」が増えるんですか？" },
     {
       type: "tsukino",

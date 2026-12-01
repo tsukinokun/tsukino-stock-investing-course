@@ -68,6 +68,12 @@ export const lesson: Lesson = {
       ],
     },
     {
+      type: "figure",
+      caption: "NISAの2つの枠と生涯の上限",
+      figure: { kind: "nisa-frames" },
+      point: "2つの枠は同じ年に両方使えます。生涯の上限1,800万円のうち、成長投資枠で使えるのは1,200万円までです。",
+    },
+    {
       type: "list",
       items: [
         "NISA口座は**1人1口座**だけ。日本に住む18歳以上の人が使えます",

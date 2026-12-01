@@ -30,6 +30,12 @@ export const lesson: Lesson = {
       ],
     },
     {
+      type: "figure",
+      caption: "投資信託の仕組み",
+      figure: { kind: "fund" },
+      point: "1本買うだけで、たくさんの会社に少しずつ投資していることになります。",
+    },
+    {
       type: "term",
       term: "基準価額",
       reading: "きじゅんかがく",

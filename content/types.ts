@@ -23,7 +23,67 @@ export type Block =
   /** 陽線・陰線の各部の名前を説明する図 */
   | { type: "candle-anatomy" }
   /** 架空データのローソク足チャート */
-  | ChartBlock;
+  | ChartBlock
+  /** 仕組みや計算を説明する図解 */
+  | FigureBlock;
+
+/** 図の色の意味：accent＝主役・強調、up＝買い・増える、down＝売り・減る */
+export type Tone = "default" | "accent" | "up" | "down";
+
+export type BarGroup = {
+  title?: string;
+  items: { label: string; value: number; display: string; tone?: Tone }[];
+  /** 基準線（例：PBR 1倍のライン） */
+  refLine?: { value: number; label: string };
+};
+
+export type FigureSpec =
+  /** 注文の流れ（買い手・売り手 → 証券会社 → 取引所） */
+  | { kind: "order-flow" }
+  /** 横棒グラフの比較（負の値があれば0を中央にする） */
+  | { kind: "bars"; groups: BarGroup[] }
+  /** 権利付最終日から権利確定日までのカレンダー */
+  | { kind: "rights-timeline" }
+  /** 需要と供給の天秤 */
+  | { kind: "supply-demand" }
+  /** NISAの2つの枠と生涯の上限 */
+  | { kind: "nisa-frames" }
+  /** 板（値段ごとの売り・買いの注文） */
+  | {
+      kind: "order-book";
+      rows: { sell?: number; price: number; buy?: number }[];
+      /** 成行で買ったときに約定する値段 */
+      marketBuyAt: number;
+    }
+  /** 階段図（from から to までの棒を並べる） */
+  | { kind: "waterfall"; steps: { label: string; from: number; to: number; display: string; tone?: Tone }[] }
+  /** 貸借対照表の箱 */
+  | { kind: "balance-sheet" }
+  /** 株価を「1年分の利益」の積み木で表す */
+  | { kind: "per-stack"; companies: { name: string; price: number; eps: number }[] }
+  /** 円安・円高（1ドルを買うのに必要な円） */
+  | { kind: "fx"; from: number; to: number }
+  /** 折れ線グラフ */
+  | {
+      kind: "line";
+      xLabels: string[];
+      unit: string;
+      series: { name: string; tone: Tone; dashed?: boolean; values: number[] }[];
+      /** 値を書き込む点（values の添字） */
+      marks: number[];
+    }
+  /** 投資信託の仕組み */
+  | { kind: "fund" };
+
+export type FigureBlock = {
+  type: "figure";
+  caption: string;
+  figure: FigureSpec;
+  /** 図の下の補足 */
+  note?: string;
+  /** つきの。のワンポイント（ですます調） */
+  point?: string;
+};
 
 export type Candle = {
   /** 始値 */

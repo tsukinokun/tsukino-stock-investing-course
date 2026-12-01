@@ -30,6 +30,21 @@ export const lesson: Lesson = {
         ["30年後", "250万円", "約432万円"],
       ],
     },
+    {
+      type: "figure",
+      caption: "100万円が毎年5%増えたら（計算のための仮の数字）",
+      figure: {
+        kind: "line",
+        xLabels: ["0年", "10年", "20年", "30年"],
+        unit: "万円",
+        series: [
+          { name: "複利", tone: "accent", values: Array.from({ length: 31 }, (_, t) => 100 * 1.05 ** t) },
+          { name: "単利", tone: "default", dashed: true, values: Array.from({ length: 31 }, (_, t) => 100 + 5 * t) },
+        ],
+        marks: [10, 20, 30],
+      },
+      point: "複利の線は、時間がたつほど急な坂になります。これが「時間を味方にする」ということです。",
+    },
     { type: "student", text: "30年だと、こんなに差がつくんですね！" },
     {
       type: "tsukino",
@@ -61,6 +76,34 @@ export const lesson: Lesson = {
         ["4か月目", "1,000円", "10口"],
         ["合計", "（値段の平均 825円）", "4万円で**52.5口**"],
       ],
+    },
+    {
+      type: "figure",
+      caption: "毎月1万円ずつ買うと",
+      figure: {
+        kind: "bars",
+        groups: [
+          {
+            title: "1口の値段",
+            items: [
+              { label: "1か月目", value: 1000, display: "1,000円" },
+              { label: "2か月目", value: 800, display: "800円" },
+              { label: "3か月目", value: 500, display: "500円", tone: "down" },
+              { label: "4か月目", value: 1000, display: "1,000円" },
+            ],
+          },
+          {
+            title: "1万円で買えた口数",
+            items: [
+              { label: "1か月目", value: 10, display: "10口" },
+              { label: "2か月目", value: 12.5, display: "12.5口" },
+              { label: "3か月目", value: 20, display: "20口", tone: "up" },
+              { label: "4か月目", value: 10, display: "10口" },
+            ],
+          },
+        ],
+      },
+      point: "値段が安い月ほど、たくさんの口数を買えています。",
     },
     {
       type: "text",
